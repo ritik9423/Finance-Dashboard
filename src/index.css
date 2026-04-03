@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #aa3bff;
+  --color-brand-light: rgba(170, 59, 255, 0.1);
+  --color-glass-white: rgba(255, 255, 255, 0.7);
+  --color-glass-dark: rgba(22, 23, 29, 0.7);
+  
+  /* Hard-coded values for @apply compatibility in v4 */
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-primary: #aa3bff;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+
+  /* Custom Transitions */
+  --transition-all: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  /* ... these can stay for dynamic use but the @theme is the source for @apply */
+}
+
+.dark {
+  --color-background: #020617;
+  --color-foreground: #f8fafc;
+  --color-card: #0f172a;
+  --color-card-foreground: #f8fafc;
+  --color-primary: #c084fc;
+  --color-primary-foreground: #0f172a;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #1e293b;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  @apply antialiased selection:bg-brand selection:text-white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.glass-card {
+  @apply backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xl;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-card {
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+
+.premium-gradient {
+  background: linear-gradient(135deg, #aa3bff 0%, #7c3aed 100%);
+}
+
+.glass-navbar {
+  @apply sticky top-0 z-50 backdrop-blur-md border-b border-white/20 dark:border-slate-800/50 bg-white/70 dark:bg-slate-950/70;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
